@@ -1,0 +1,10 @@
+<nav class="nav">
+    <ul>
+        <li><a routerLink="/">Home</a></li>
+        <li><a routerLink="/about">About</a></li> 
+        <li *ngIf="userStore.isLoggedIn()">Logged in as {{userStore.currentUser()?.username}}</li>
+        <button *ngIf="userStore.isLoggedIn()" (click)="logout()">Logout</button>
+        <li *ngIf="!userStore.isLoggedIn()"><a routerLink="/login">Login</a></li>
+        <li *ngIf="!userStore.isLoggedIn()"><a routerLink="/register">Register</a></li>
+    </ul>
+</nav>

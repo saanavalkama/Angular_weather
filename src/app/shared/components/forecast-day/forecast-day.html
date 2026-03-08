@@ -1,0 +1,5 @@
+<div class="forecastday">
+    <h4>{{day.date}}</h4>
+    <img [src]="day.day.condition.icon" alt="weather icon">
+    <h4>{{settingsStore.isMetric() ? day.day.avgtemp_c : day.day.avgtemp_f}}</h4>
+</div>

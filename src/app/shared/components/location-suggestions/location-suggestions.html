@@ -1,0 +1,10 @@
+@if (suggestions.length > 0) {
+  <ul class="suggestions-list">
+    @for (suggestion of suggestions; track suggestion) {
+      <li class="suggestion-item">
+        <span>{{ suggestion.city }}</span>
+        <button (click)="select(suggestion)">Check Weather</button>
+      </li>
+    }
+  </ul>
+} 

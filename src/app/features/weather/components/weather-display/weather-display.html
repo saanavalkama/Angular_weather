@@ -1,0 +1,47 @@
+@if (weatherStore.weather()) {
+    <div class="weather-display">
+        <div class="location">
+            <div class="header">
+                <h2>{{weatherStore.weather()?.name}}</h2>
+                <button 
+                    *ngIf="!isFavorite() && userStore.isLoggedIn()"
+                    (click)="addToFavorites()">
+                    Add to favorites
+                </button>
+            </div>
+            <div>
+                <p>{{weatherStore.weather()?.lat}}&deg;</p>
+                <p>{{weatherStore.weather()?.lon}}&deg;</p>
+            </div>
+        </div>
+        <div class="current-weather">
+            <div class="current-content">
+                <h4>
+                    <span>{{settingsStore.isMetric() ? weatherStore.weather()?.temp_c : weatherStore.weather()?.temp_f}}</span>
+                    <span>{{settingsStore.isMetric() ? '&deg;C' : '&deg;F'}}</span>
+                </h4>
+            </div>
+            <div class="current-content">
+                <img [src]="weatherStore.weather()?.icon" alt="weather icon">
+            </div>
+            <div class="current-content">
+                <h4>
+                    <span>humidity</span>
+                    <span>{{weatherStore.weather()?.humidity}}%</span>
+                </h4>
+            </div>
+            <div class="current-content">
+                <h4>
+                    <span>wind</span>
+                    <span>{{settingsStore.isMetric() ? weatherStore.weather()?.wind_kph : weatherStore.weather()?.wind_mph}}</span>
+                    <span>{{settingsStore.isMetric() ? 'kph' : 'mph'}}</span>
+                </h4>
+            </div>
+        </div>
+        <app-forecast [forecastDays]="weatherStore.weather()?.forecastDays ?? []"></app-forecast>
+    </div>
+}
+
+@if (weatherStore.isLoading()) {
+    <app-spinner></app-spinner>
+}

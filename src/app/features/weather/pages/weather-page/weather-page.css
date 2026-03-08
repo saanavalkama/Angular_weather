@@ -1,0 +1,16 @@
+.content{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.search{
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+}
+
+.app{
+    padding: 2rem;
+    background-color: aliceblue;
+}

@@ -1,0 +1,11 @@
+<div class="app">
+  <a *ngIf="userStore.isLoggedIn()" routerLink="/favorites">Favorites</a>
+  <a *ngIf="userStore.isLoggedIn()" routerLink="/settings">Settings</a>
+  <div class="content">
+    <app-weather-map (mapClick)="updateLocation($event.lat, $event.lon)"></app-weather-map>
+    <app-weather-display></app-weather-display>
+  </div>
+  <div class="search">
+    <app-weather-search (locationSelected)="updateLocation($event.lat, $event.lon)"></app-weather-search>
+  </div>
+</div>

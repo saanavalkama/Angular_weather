@@ -1,0 +1,10 @@
+<div>
+    <h2>Favorites</h2>
+    <ul>
+        <li *ngFor="let f of favoritesStore.all()">
+            {{f.cityName}}
+            <button (click)="remove(f._id)">Remove</button>
+            <button (click)="checkWeather(f)">Check weather</button>
+        </li>
+    </ul>
+</div>

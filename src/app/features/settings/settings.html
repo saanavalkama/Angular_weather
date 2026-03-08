@@ -1,0 +1,22 @@
+<a routerLink="/app">Back to App</a>
+<h2>Settings</h2>
+<label>
+    <input
+      type="radio"
+      name="units"
+      value="metric"
+      [checked]="settingsStore.isMetric()"
+      (change)="setUnits('metric')"
+    />
+    Metric
+</label>
+<label>
+    <input
+      type="radio"
+      name="units"
+      value="imperial"
+      [checked]="settingsStore.isImperial()"
+      (change)="setUnits('imperial')"
+    />
+    Imperial
+</label>

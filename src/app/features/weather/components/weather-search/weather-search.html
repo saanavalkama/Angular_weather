@@ -1,0 +1,9 @@
+<input 
+    type="text"
+    [formControl]="searchControl"
+    placeholder="Search locations..."
+/>
+<app-location-suggestions 
+    [suggestions]="searchResults"
+    (selectLocation)="onSelect($event)" 
+></app-location-suggestions>

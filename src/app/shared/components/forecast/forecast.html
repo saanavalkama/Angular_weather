@@ -1,0 +1,5 @@
+<div class="forecast">
+    @for (day of forecastDays; track i;let i = $index){
+    <app-forecast-day [day]="day" [index]="i"></app-forecast-day>
+}
+</div>
